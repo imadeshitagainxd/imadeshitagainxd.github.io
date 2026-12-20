@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LinkButton from '../components/LinkButton.astro';
+import { profile, links, interests, facts } from '../data/profile';
+---
+
+<Layout title={`${profile.name} · bio`} description={profile.tagline}>
+  <main>
+    <header class="hero">
+      <img class="avatar" src={profile.avatar} alt={`${profile.name}'s avatar`} width="132" height="132" />
+      <h1>{profile.name}</h1>
+      <p class="meta">{profile.handle} · {profile.pronouns}</p>
+      <p class="tagline">{profile.tagline}</p>
+    </header>
+
+    <section class="card">
+      <h2>About me</h2>
+      {profile.bio.map((p) => <p>{p}</p>)}
+      <dl class="facts">
+        {
+          facts.map((f) => (
+            <>
+              <dt>{f.label}</dt>
+              <dd>{f.value}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Things I like</h2>
+      <ul class="chips">
+        {interests.map((i) => <li>{i}</li>)}
+      </ul>
+    </section>
+
+    <nav class="links" aria-label="Links">
+      {links.map((l) => <LinkButton href={l.href} label={l.label} />)}
+    </nav>
+
+    <footer>made with pure hate ♡</footer>
+  </main>
+</Layout>
+
+<style>
+  main {
+    width: min(100%, 520px);
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .hero {
+    text-align: center;
+  }
+
+  .avatar {
+    border-radius: 50%;
+    border: 4px solid white;
+    box-shadow: 0 8px 24px rgba(139, 124, 246, 0.3);
+    background: white;
+    object-fit: cover;
+  }
+
+  h1 {
+    margin: 0.8rem 0 0.2rem;
+    font-size: 2rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .meta {
+    margin: 0;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  .tagline {
+    margin: 0.4rem 0 0;
+  }
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius);
+    padding: 1.3rem 1.4rem;
+    box-shadow: 0 8px 28px rgba(139, 124, 246, 0.12);
+  }
+
+  .card h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.1rem;
+  }
+
+  .card p {
+    margin: 0 0 0.7rem;
+    line-height: 1.55;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.3rem 0.9rem;
+    margin: 0.9rem 0 0;
+  }
+
+  .facts dt {
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .chips li {
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #3c0052, #20002b);
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .links {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+</style>

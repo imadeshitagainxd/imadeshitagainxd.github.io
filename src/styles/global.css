@@ -1,0 +1,42 @@
+:root {
+  --bg-1: #05061a;
+  --bg-2: #3b004f;
+  --bg-3: #a400b0;
+  --ink: #ffffff;
+  --ink-soft: #bda6bf;
+  --card: rgba(10, 8, 30, 0.62);
+  --accent: #ec7fb5;
+  --accent-2: #8b7cf6;
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Nunito', 'Quicksand', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+  background-attachment: fixed;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: start center;
+  padding: 3rem 1.25rem 4rem;
+}
+
+a {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
